@@ -1,7 +1,7 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/hero-light.svg">
-  <img alt="MasstarVT — content creator, VTuber and developer" src="assets/hero-dark.svg" width="100%">
+  <img alt="Mass — content creator, VTuber and developer" src="assets/hero-dark.svg" width="100%">
 </picture>
 
 ### Hey, I'm Mass! 👋
