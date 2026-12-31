@@ -4,6 +4,10 @@ import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const checkOnly = process.argv.includes("--check");
+const HERO_FILES = {
+  dark: "hero-charcoal.svg",
+  light: "hero-cream.svg",
+};
 
 const PALETTES = {
   dark: {
@@ -203,14 +207,15 @@ const avatarBase64 = readFileSync(join(root, "assets", "avatar.jpg")).toString("
 const stale = [];
 
 for (const [theme, palette] of Object.entries(PALETTES)) {
-  const target = join(root, "assets", `hero-${theme}.svg`);
+  const filename = HERO_FILES[theme];
+  const target = join(root, "assets", filename);
   const svg = renderHero(palette, avatarBase64);
 
   if (checkOnly) {
-    if (!existsSync(target) || readFileSync(target, "utf8") !== svg) stale.push(`assets/hero-${theme}.svg`);
+    if (!existsSync(target) || readFileSync(target, "utf8") !== svg) stale.push(`assets/${filename}`);
   } else {
     writeFileSync(target, svg);
-    console.log(`wrote assets/hero-${theme}.svg (${Buffer.byteLength(svg).toLocaleString()} bytes)`);
+    console.log(`wrote assets/${filename} (${Buffer.byteLength(svg).toLocaleString()} bytes)`);
   }
 }
 

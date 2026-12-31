@@ -37,8 +37,7 @@ for (const reference of localReferences) {
   check(existsSync(target), `Local reference does not exist: ${reference}`);
 }
 
-for (const theme of ["dark", "light"]) {
-  const relativePath = `assets/hero-${theme}.svg`;
+for (const relativePath of ["assets/hero-charcoal.svg", "assets/hero-cream.svg"]) {
   const target = join(root, relativePath);
   check(existsSync(target), `${relativePath} is missing. Run "npm run build:hero".`);
   if (!existsSync(target)) continue;
