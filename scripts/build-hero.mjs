@@ -38,10 +38,6 @@ const PALETTES = {
     orbitStroke: "#141419",
     avatarBacking: "#141419",
     avatarRing: "#FAFAFA",
-    badgeFill: "#FE6F81",
-    badgeText: "#1B0F12",
-    badgeShadow: "#D9481C",
-    badgeStroke: "#1B171A",
     starA: "#FAFAFA",
     starB: "#EFCC78",
     starC: "#8FE3FF",
@@ -82,10 +78,6 @@ const PALETTES = {
     orbitStroke: "#FFF7EE",
     avatarBacking: "#FFFDF9",
     avatarRing: "#1C1917",
-    badgeFill: "#FE6F81",
-    badgeText: "#2A0E16",
-    badgeShadow: "#1C1917",
-    badgeStroke: "#FFFDF9",
     starA: "#D9481C",
     starB: "#D97706",
     starC: "#0284C7",
@@ -126,7 +118,7 @@ function sparkle({ x, y, size, fill, opacity, duration, delay }, palette) {
 function renderHero(palette, avatarBase64) {
   const title = "Mass — Content creator, VTuber, developer";
   const desc =
-    "A charcoal banner with ember and ice accents, a terminal prompt, the Mass wordmark, a coral VT badge, the tagline “Content creator · VTuber · Developer,” and the MasstarVT avatar inside an animated orbit.";
+    "A charcoal banner with ember and ice accents, a terminal prompt, the Mass wordmark, the tagline “Content creator · VTuber · Developer,” and the MasstarVT avatar inside an animated orbit.";
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320" role="img" aria-labelledby="hero-title hero-desc">
   <title id="hero-title">${title}</title>
@@ -178,13 +170,8 @@ ${STAR_DOTS.map(([x, y, r, opacity]) => `    <circle cx="${x}" cy="${y}" r="${r}
 
   <g>
     <text x="64" y="68" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, 'Courier New', monospace" font-size="15.5" letter-spacing=".3"><tspan fill="${palette.kickerUser}">masstar@github</tspan><tspan fill="${palette.kickerPunct}">:~$</tspan><tspan fill="${palette.kickerCmd}" dx="9">whoami</tspan><tspan fill="${palette.cursor}" dx="2">_<animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;.45;.5;.95;1" dur="1.1s" repeatCount="indefinite"/></tspan></text>
-    <text x="59" y="190" font-family="'Arial Black', 'Segoe UI Black', 'Helvetica Neue', Arial, sans-serif" font-size="148" font-weight="900" letter-spacing="-.5" fill="url(#word)">Mass</text>
-    <g transform="translate(512 99) rotate(-5)">
-      <rect x="6" y="6" width="80" height="54" rx="14" fill="${palette.badgeShadow}"/>
-      <rect x="0" y="0" width="80" height="54" rx="14" fill="${palette.badgeFill}" stroke="${palette.badgeStroke}" stroke-width="3"/>
-      <text x="41" y="39" text-anchor="middle" font-family="'Arial Black', 'Segoe UI Black', 'Helvetica Neue', Arial, sans-serif" font-size="36" font-weight="900" letter-spacing=".5" fill="${palette.badgeText}">VT</text>
-    </g>
-    <text x="64" y="233" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="23.5" font-weight="600" fill="${palette.heading}">Content creator <tspan fill="${palette.headingDotA}">·</tspan> VTuber <tspan fill="${palette.headingDotB}">·</tspan> Developer</text>
+    <text x="59" y="192" font-family="'Arial Black', 'Segoe UI Black', 'Helvetica Neue', Arial, sans-serif" font-size="156" font-weight="900" letter-spacing="-.5" fill="url(#word)">Mass</text>
+    <text x="64" y="236" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="23.5" font-weight="600" fill="${palette.heading}">Content creator <tspan fill="${palette.headingDotA}">·</tspan> VTuber <tspan fill="${palette.headingDotB}">·</tspan> Developer</text>
     <text x="64" y="272" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="14.5" font-weight="500" letter-spacing=".25" fill="${palette.tagline}">Building tools for streams, pixels, and the people behind them.</text>
     <rect x="64" y="295" width="740" height="1" fill="url(#rule)"/>
   </g>
