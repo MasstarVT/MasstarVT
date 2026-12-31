@@ -1,0 +1,17 @@
+# Agent and editor setup stays local
+AGENTS.md
+CLAUDE.md
+.claude/
+.opencode/
+.audit/
+
+# Secrets
+.env
+.env.*
+
+# Knowledge graph
+graphify-out/
+
+# Local previews and logs
+preview.html
+*.log

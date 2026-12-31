@@ -1,0 +1,13 @@
+{
+  "name": "masstarvt-profile",
+  "version": "1.0.0",
+  "private": true,
+  "description": "MasstarVT's GitHub profile README and the scripts that keep it fresh.",
+  "author": "MasstarVT",
+  "type": "module",
+  "scripts": {
+    "build:hero": "node scripts/build-hero.mjs",
+    "update:stats": "node scripts/update-stats.mjs",
+    "check": "node scripts/check-profile.mjs && node scripts/build-hero.mjs --check"
+  }
+}
